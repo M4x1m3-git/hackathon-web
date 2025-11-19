@@ -1,0 +1,14 @@
+{# templates/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil | Hackathon{% endblock %}
+
+{% block body %}
+    <h1 class="text-3xl font-bold mb-4">Bienvenue au Hackathon {{ user_name }} 🎉</h1>
+    {% if user_age >= 18 %}
+        <p class="text-zinc-300">Vous êtes majeur</p>
+    {% else %}
+        <p class="text-zinc-300">Vous êtes mineur</p>
+    {% endif %}
+    <small>Date du jour : {{ "now"|date("d/m/Y") }} </small>
+{% endblock %}

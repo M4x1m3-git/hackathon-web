@@ -1,0 +1,12 @@
+<div class="event-card">
+    <div class="event-card__body">
+        <h3 class="event-card__title">{{ event.title }}</h3>
+        <p class="event-card__location">
+            <i class="fa-solid fa-location-dot"></i> {{ event.location }}
+        </p>
+        <p class="event-card__date">
+            <i class="fa-regular fa-calendar"></i>
+            {{ event.date|date('d/m/Y') }}
+        </p>
+    </div>
+</div>

@@ -1,0 +1,31 @@
+{# templates/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil | Hackathon{% endblock %}
+
+{% block body %}
+    <p>test</p>
+    <table>
+        {% for user in users %}
+            <tr>
+                <td>{{ user.nom }}</td>
+                <td>{{ user.moyenne }}</td>
+                <td>
+                    {% if user.moyenne >= 15 %}
+                        Excellent
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Prochains événements</h2>
+
+    <div class="event-list">
+        {% for event in events %}
+            {% include 'event/_card.html.twig' with { event: event } %}
+        {% else %}
+            <p>Aucun événement à venir.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

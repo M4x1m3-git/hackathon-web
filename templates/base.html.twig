@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{% block title %}Hackathon{% endblock %}</title>
+        {{ importmap('app') }}               {# Stimulus / your JS #}
+        {#  {{ tailwind_css_tags() }} #}            {# Compiled Tailwind CSS #}
+    </head>
+    <body class="min-h-screen bg-zinc-900 text-zinc-50">
+        <header class="border-b border-zinc-800">
+            <div class="mx-auto max-w-6xl p-4 flex items-center justify-between">
+                <a href="{{ path('app_liste') }}" class="font-bold tracking-widest">HACKATHON</a>
+            </div>
+            <div class="mx-auto max-w-6xl p-4 flex items-center justify-between">
+                <a href="{{ path('app_demo') }}" class="font-bold tracking-widest">Demo</a>
+            </div>
+        </header>
+        <main class="mx-auto max-w-6xl p-4">
+            {% block body %}{% endblock %}
+        </main>
+        <footer>
+            <small>12-11-2025 - © La coliniere</small>
+        </footer>
+    </body>
+</html>

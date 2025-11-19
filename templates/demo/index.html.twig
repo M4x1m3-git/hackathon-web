@@ -1,0 +1,99 @@
+{% extends 'base.html.twig' %}
+{% block title %}Hackathon | Demo{% endblock %}
+{% block body %}
+    <h1>{{ titre_page }}</h1>
+    <h2>{{ "now"|date('d/m/Y') }}</h2>
+    {% set note = "note" %}
+    <p>{{ note|upper }}</p>
+
+
+    {% if connected %}
+    <p>Bienvenue !</p>
+    {% else %}
+    <p>Se connecter</p>
+    {% endif %}
+
+    {% if hackathons is null %}
+    <p>Aucun événement</p>
+    {% else %}
+    <p> Il y a {{ hackathons|length }} hackathons.</p>
+    {% endif %}
+
+    <hr>
+
+    <table>
+        <caption>Les Hackathons</caption>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>theme</th>
+                <th>ville</th>
+                <th>lieu</th>
+                <th>debut</th>
+                <th>fin</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for h in hackathons %}
+            <tr>
+                <td>{{ loop.index }}{% if loop.index == 1 %}🆕{% endif %}</td>
+                <td>{{ h.theme }}</td>
+                <td>{{ h.ville }}</td>
+                <td>{{ h.lieu }}</td>
+                <td>{{ h.debut|date('d/m/Y') }}</td>
+                <td>{{ h.fin|date('d/m/Y') }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <hr>
+
+    <h2>Les hackathons</h2>
+    <table>
+        <caption>Affiche existe ?</caption>
+        <thead>
+        <tr>
+            <th>id</th>
+            <th>description</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for hackathon in hackathons %}
+            <tr>
+                <td>
+                    {{ hackathon.id }}
+                </td>
+                <td>
+                    {% if hackathon.affiche is defined %}
+                        {% if hackathon.affiche is null %}
+                            la clé affiche est null.
+                        {% else %}
+                            la clé affiche est {{ hackathon.affiche }}.
+                        {% endif %}
+                    {% else %}
+                        la clé affiche n'est pas définie !
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {% for h in hackathons %}
+        {% include 'partials/_card_hackathon.html.twig' with { h: h } %}
+    {% endfor %}
+
+    <img src="{{ asset('/public/images/logo.svg') }}" alt="logo">
+
+
+    {# {{ dump(hackathons) }} #}
+
+
+    {% set description = "<strong>Bienvenue</strong>" %}
+    <p>Emxemple échappée : {{ description }}</p>
+    <p>exemple non échappée : {{ description|raw }}</p>
+    <p>Utiliser un échappement permet de ne pas exécuter des codes malveillant.</p>
+
+    {% import 'macros/_ui.twig' as ui %}
+    {{ ui.badge('Inscrivez-vous !') }}
+{% endblock %}
