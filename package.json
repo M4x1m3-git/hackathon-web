@@ -1,0 +1,45 @@
+{
+  "devDependencies": {
+    "@babel/core": "^7.17.0",
+    "@babel/preset-env": "^7.16.0",
+    "@symfony/webpack-encore": "^5.1.0",
+    "@tailwindcss/postcss": "^4.1.17",
+    "autoprefixer": "^10.4.22",
+    "core-js": "^3.38.0",
+    "postcss": "^8.5.6",
+    "regenerator-runtime": "^0.13.9",
+    "tailwindcss": "^4.1.17",
+    "webpack": "^5.74.0",
+    "webpack-cli": "^5.1.0"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "dev-server": "encore dev-server",
+    "dev": "encore dev",
+    "watch": "encore dev --watch",
+    "build": "encore production --progress"
+  },
+  "dependencies": {
+    "@hotwired/stimulus": "^3.2.2",
+    "@symfony/ux-turbo": "^2.31.0",
+    "postcss-loader": "^8.2.0"
+  },
+  "name": "hackathon-web",
+  "version": "1.0.0",
+  "main": "webpack.config.js",
+  "directories": {
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/M4x1m3-git/hackathon-web.git"
+  },
+  "keywords": [],
+  "author": "",
+  "bugs": {
+    "url": "https://github.com/M4x1m3-git/hackathon-web/issues"
+  },
+  "homepage": "https://github.com/M4x1m3-git/hackathon-web#readme",
+  "description": ""
+}

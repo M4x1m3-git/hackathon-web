@@ -4,23 +4,37 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{% block title %}Hackathon{% endblock %}</title>
-        {{ importmap('app') }}               {# Stimulus / your JS #}
-        {#  {{ tailwind_css_tags() }} #}            {# Compiled Tailwind CSS #}
+        <script src="https://cdn.tailwindcss.com"></script>
+{#        <link rel="stylesheet" href="{{ asset('build/app.css') }}">#}
+{#        <script src="{{ asset('build/app.js') }}"></script>#}
+{#        {{ encore_entry_link_tags('app') }}#}
+{#        {{ encore_entry_script_tags('app') }}#}
+
+        {{ importmap('app') }}                  {# Stimulus / your JS #}
+        {# {{ tailwind_css_tags() }} #}           {# Compiled Tailwind CSS #}
     </head>
-    <body class="min-h-screen bg-zinc-900 text-zinc-50">
-        <header class="border-b border-zinc-800">
-            <div class="mx-auto max-w-6xl p-4 flex items-center justify-between">
-                <a href="{{ path('app_liste') }}" class="font-bold tracking-widest">HACKATHON</a>
-            </div>
-            <div class="mx-auto max-w-6xl p-4 flex items-center justify-between">
-                <a href="{{ path('app_demo') }}" class="font-bold tracking-widest">Demo</a>
+    <body class="mx-auto max-w-3xl px-4 sm:px-6 xl:max-w-5xl xl:px-0 bg-gray-100">
+        <header class="flex items-center w-full dark:bg-gray-950 justify-between py-10">
+            <a href="{{ path('index') }}">Accueil</a>
+            <div class="flex items-center space-x-4 leading-5 sm:-mr-6 sm:space-x-6">
+                <div class="no-scrollbar max-w-40 items-center gap-x-4 overflow-x-auto sm:flex md:max-w-72 lg:max-w-96">
+                    <a href="{{ path('app_liste') }}" class="hover:text-primary-500 dark:hover:text-primary-400 m-1 font-medium text-gray-900 dark:text-gray-100">HACKATHON</a>
+                    <a href="{{ path('app_demo') }}" class="hover:text-primary-500 dark:hover:text-primary-400 m-1 font-medium text-gray-900 dark:text-gray-100">Demo</a>
+                    <a href="#" class="flex items-center justify-center px-4 m-1 text-sm text-center text-gray-600 transition-colors duration-200 transform border rounded-lg xl:h-10 dark:text-gray-300 dark:border-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none">
+                        Login
+                    </a>
+                </div>
             </div>
         </header>
         <main class="mx-auto max-w-6xl p-4">
             {% block body %}{% endblock %}
         </main>
         <footer>
-            <small>12-11-2025 - © La coliniere</small>
+            <div class="mt-16 flex flex-col items-center">
+                <div class="mb-8 text-sm text-gray-500 dark:text-gray-400">
+                    <p>La coliniere - © 2025</p>
+                </div>
+            </div>
         </footer>
     </body>
 </html>

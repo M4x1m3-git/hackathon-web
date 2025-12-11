@@ -5,16 +5,43 @@
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
 
-services:
-    # default configuration for services in *this* file
-    _defaults:
-        autowire: true      # Automatically injects dependencies in your services.
-        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+#services:
+#    # default configuration for services in *this* file
+#    _defaults:
+#        autowire: true      # Automatically injects dependencies in your services.
+#        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+#
+#    # makes classes in src/ available to be used as services
+#    # this creates a service per class whose id is the fully-qualified class name
+#    App\:
+#        resource: '../src/'
+#
+#    # add more service definitions when explicit configuration is needed
+#    # please note that last definitions always *replace* previous ones
 
-    # makes classes in src/ available to be used as services
-    # this creates a service per class whose id is the fully-qualified class name
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
     App\:
         resource: '../src/'
+        exclude: ['../src/Kernel.php']
 
-    # add more service definitions when explicit configuration is needed
-    # please note that last definitions always *replace* previous ones
+    http_client.hackathon:
+        class: Symfony\Contracts\HttpClient\HttpClientInterface
+        factory: ['@http_client', 'withOptions']
+        arguments:
+            - base_uri: '%env(resolve:HACKATHON_API_BASE)%'
+              verify_peer: '%env(bool:HTTP_VERIFY_PEER)%'
+              timeout: 10
+
+    App\Service\ApiClient:
+        arguments:
+            $http: '@http_client.hackathon'
+            $stack: '@request_stack'
+            $apiBase: '%env(resolve:HACKATHON_API_BASE)%'
+            $envToken: null
+
+
