@@ -153,12 +153,12 @@ export default class extends Controller {
     updatePreview() {
         const data = this.serialize(); // Récupérer toutes les données actuelles du formulaire
         this.updateFormData(data);  // Met à jour les données globales avec les nouvelles
-        console.log("Preview data:", this.formData);  // Vérification dans la console
+        // console.log("Preview data:", this.formData);  // Vérification dans la console
 
         const previewLines = [];
 
         previewLines.push(`Type : ${this.formData["[type]"] || 'Non spécifié'}`);
-        console.log("Form data ::::::", this.formData)
+        // console.log("Form data ::::::", this.formData)
         if (this.formData["[type]"] === 'presentiel') {
             previewLines.push(`Lieu : ${this.formData["[lieu]"] || 'Non spécifié'}`);
             previewLines.push(`Adresse : ${this.formData["[adresse]"] || 'Non spécifiée'}`);

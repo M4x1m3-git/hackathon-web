@@ -40,6 +40,7 @@ import cardController from "./controllers/card_controller.js";
 import fadeController from "./controllers/fade_controller.js";
 import flipController from "./controllers/flip_controller.js";
 import hoverController from "./controllers/hover_controller.js";
+import cascadeController from "./controllers/cascade_controller.js";
 
 const application = Application.start()
 
@@ -48,4 +49,5 @@ application.register("card", cardController)
 application.register("fade", fadeController)
 application.register("flip", flipController)
 application.register("hover", hoverController)
+application.register("cascade", cascadeController)
 
